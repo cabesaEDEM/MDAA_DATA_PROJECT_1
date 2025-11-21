@@ -1,0 +1,4 @@
+requests
+psycopg[binary]==3.1.18
+geohash2
+plotly
