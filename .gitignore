@@ -1,2 +1,4 @@
-data/*
-nifi_registry/*
+data/
+nifi_registry/
+postgresDB/
+.env
