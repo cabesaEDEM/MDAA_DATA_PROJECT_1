@@ -12,6 +12,7 @@ services:
       - SINGLE_USER_CREDENTIALS_PASSWORD=ctsBtRBKHRAx69EqUghvvgEvjnaLjFEB
     volumes:
       - ./data:/tmp/data
+      - ./raw:/opt/nifi/nifi-current/raw_output
     user: "0:0"
 
   nifi-registry:
@@ -56,6 +57,17 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+  
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+    ports:
+      - "8091:8080"  # Usamos el 8090 para no chocar con NiFi si usa el 8080
+    environment:
+      - KAFKA_CLUSTERS_0_NAME=local
+      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:29092 # 'kafka' debe ser el nombre de tu servicio Kafka
+    depends_on:
+      - kafka
 
   control-center:
     image: confluentinc/cp-enterprise-control-center:7.3.0
